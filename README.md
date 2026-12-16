@@ -2,7 +2,7 @@
 
 LabStep reads a short video of a simulated lab bench and returns the predicted step, visible labware and any fault it detects. I built it to test how much a video classifier relies on a familiar camera view.
 
-[Download the 23-second demo (MP4)](media/labstep.mp4?raw=true) · [Explore the architecture](ARCHITECTURE.md)
+[Download the 23-second demo (MP4)](media/labstep.mp4?raw=true) · [Explore the architecture](ARCHITECTURE.md) · [Check the results](checker/README.md)
 
 ![The scheduled step is dock. The model predicts dock at 72% confidence overhead and release at 97% in the shifted view.](media/preview.webp)
 
@@ -23,6 +23,16 @@ The last clip shows a different failure. The model correctly recognized `release
 
 These are small, synthetic tests. Several visual factors changed together, so the comparison cannot isolate the effect of camera angle. I haven't evaluated LabStep on real lab footage.
 
-## What’s included
+## Reproduce the accuracy comparison
 
-This repository contains the recorded demo and [architecture notes](ARCHITECTURE.md). The renderer, training pipeline, model weights, dataset and inference service stay private.
+The [paired accuracy checker](checker/README.md) uses six rows of aggregate counts. With Python 3.12, run the following command from the repository root.
+
+```sh
+python3 checker/paired.py checker/runs.csv
+```
+
+The classifier went from correct to wrong on 19 matched clips and from wrong to correct on one. That accounts for the drop from 32 to 14 correct predictions. The checker verifies this arithmetic without running the model.
+
+## Scope and license
+
+The [MIT license](checker/LICENSE) applies to the standalone Python checker and its tests. The demo and architecture notes are shared for viewing. The renderer, training pipeline, model weights, underlying dataset and inference service remain private.
